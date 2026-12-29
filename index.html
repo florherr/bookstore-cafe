@@ -136,7 +136,10 @@
       // Add to list
       $("#cafe-list").append($cafe_list_item);
 
-      $cafe_list_item.click(() => marker.openPopup());
+      $cafe_list_item.click(() => {
+        marker.openPopup();
+        $(window).scrollTop(0);
+      });
     }
 
     for (const bookstore of data["bookstores"]) {
@@ -162,7 +165,10 @@
       // Add to list
       $("#bookstore-list").append($bookstore_list_item);
 
-      $bookstore_list_item.click(() => marker.openPopup());
+      $bookstore_list_item.click(() => {
+        marker.openPopup();
+        $(window).scrollTop(0);
+      });
 
     }
 
