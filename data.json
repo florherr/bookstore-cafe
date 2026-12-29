@@ -1,0 +1,33 @@
+{
+  "bookstores": [
+    {
+      "name": "Green Apple Books on the Park",
+      "website": "https://greenapplebooks.com/",
+      "address": "1231 9th Ave, San Francisco, CA 94122",
+      "lat": 37.76533,
+      "long": -122.46673,
+      "stars": 4,
+      "review": "nice books"
+    }
+  ],
+  "cafes": [
+    {
+      "name": "Flywheel",
+      "website": "https://flywheelcoffee.com/",
+      "address": "672 Stanyan St, San Francisco, CA 94117",
+      "lat": 37.7693,
+      "long": -122.4543,
+      "stars": 4,
+      "review": "very good"
+    },
+    {
+      "name": "Karma Cafe",
+      "website": "https://www.karmacafesf.net/",
+      "address": "1901 Hayes St, San Francisco, CA 94117",
+      "lat": 37.7736,
+      "long": -122.4478,
+      "stars": 3,
+      "review": "fun vibes, bad coffee"
+    }
+  ]
+}

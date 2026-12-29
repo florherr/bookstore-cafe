@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.6/dist/leaflet.css">
+  <script type="importmap">
+    {"imports": {"leaflet": "https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.6/dist/leaflet.js"}}
+  </script>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <style>
+    html {
+      background-color: #f0fdf1;
+    }
+
+    body {
+      max-width: 700px;
+      margin: 40px auto;
+    }
+
+    .cafe {
+      background: #f5bec9;
+    }
+
+    .cafe:hover {
+      background: #ea6f88;
+      cursor: pointer;
+    }
+
+    .bookstore {
+      background: #7db6df;
+    }
+
+    .bookstore:hover {
+      background: #509ad4;
+      cursor: pointer;
+    }
+
+    .bold {
+      font-weight: 500;
+    }
+
+    .cafe, .bookstore {
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 10px;
+      border: 1px solid gray;
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    h3 {
+      margin: 0;
+      margin-bottom: 4px;
+      font-weight: 200;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    a, .leaflet-container a {
+      text-decoration: none;
+      color: black;
+    }
+
+    .emoji {
+      --c: black;   /* outline color */
+      --w: 1px;     /* outline thickness */
+      --d: calc(var(--w) * 0.7);   /* diagonals, so corners stay round */
+
+      text-shadow:
+        var(--w) 0 0 var(--c),
+        calc(var(--w) * -1) 0 0 var(--c),
+        0 var(--w) 0 var(--c),
+        0 calc(var(--w) * -1) 0 var(--c),
+        var(--d) var(--d) 0 var(--c),
+        calc(var(--d) * -1) var(--d) 0 var(--c),
+        var(--d) calc(var(--d) * -1) 0 var(--c),
+        calc(var(--d) * -1) calc(var(--d) * -1) 0 var(--c);
+    }
+  </style>
+</head>
+<body>
+  <h1>Flora's Finds</h1>
+
+  <div id="map" style="height: 400px"></div>
+
+  <h2>cafes</h2>
+  <div id="cafe-list"></div>
+
+  <h2>bookstores</h2>
+  <div id="bookstore-list"></div>
+
+
+  <script type="module">
+
+    import {LeafletMap, TileLayer, Marker, DefaultIcon} from 'leaflet';
+    const map = new LeafletMap('map').setView([37.7749, -122.4194], 13);
+
+    new TileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; <a target="_blank" href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+    }).addTo(map);
+
+
+    const response = await fetch('./data.json');
+    const data = await response.json();
+
+    for (const cafe of data["cafes"]) {
+      // Add to map
+      const marker = new Marker(
+        [cafe["lat"], cafe["long"]],
+        {
+          icon: new DefaultIcon({color: 'crimson'})
+        }
+      ).addTo(map);
+      const stars = "⭐️".repeat(cafe["stars"]);
+      marker.bindPopup(`
+        <span class="bold"><a target="_blank" href="${cafe["website"]}">${cafe["name"]}</a></span> &nbsp; <span class="emoji">${stars}</span>
+        <br>
+        ${cafe["address"]}`)
+
+      const $cafe_list_item = $(
+        `<div class="cafe">
+          <h3><a target="_blank" href="${cafe["website"]}">${cafe["name"]}</a></span> &nbsp;&nbsp; <span class="emoji">${stars}</h3></span>
+          <p><i>${cafe["address"]}</i></p>
+          <br/>
+          <p>${cafe["review"]}</p>
+        </div>
+      `);
+
+      // Add to list
+      $("#cafe-list").append($cafe_list_item);
+
+      $cafe_list_item.click(() => marker.openPopup());
+    }
+
+    for (const bookstore of data["bookstores"]) {
+      // Add to map
+      const marker = new Marker(
+        [bookstore["lat"], bookstore["long"]],
+      ).addTo(map);
+      const stars = "⭐️".repeat(bookstore["stars"]);
+      marker.bindPopup(`
+        <span class="bold"><a target="_blank" href="${bookstore["website"]}">${bookstore["name"]}</a></span> &nbsp; <span class="emoji">${stars}</span>
+        <br>
+        ${bookstore["address"]}`)
+
+      const $bookstore_list_item = $(
+        `<div class="bookstore">
+          <h3><a target="_blank" href="${bookstore["website"]}">${bookstore["name"]}</a></span> &nbsp;&nbsp; <span class="emoji">${stars}</h3></span>
+          <p><i>${bookstore["address"]}</i></p>
+          <br/>
+          <p>${bookstore["review"]}</p>
+        </div>
+      `);
+
+      // Add to list
+      $("#bookstore-list").append($bookstore_list_item);
+
+      $bookstore_list_item.click(() => marker.openPopup());
+
+    }
+
+  </script>
+</body>
+</html>
