@@ -28,6 +28,15 @@
       "long": -122.4478,
       "stars": 3,
       "review": "fun vibes, bad coffee"
+    },
+    {
+      "name": "Third Wheel",
+      "website": "http://www.thirdwheel.coffee/",
+      "address": "991 Oak St, San Francisco, CA 94117",
+      "lat": 37.77332812585584,
+      "long": -122.43556687790998,
+      "stars": 5,
+      "review": "Very good coffee"
     }
   ]
 }
